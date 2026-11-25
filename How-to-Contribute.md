@@ -5,7 +5,7 @@ After cloning and building the repo, check out the [issues list](https://github.
 
 ## Prerequisites
 
-In order to download necessary tools, clone the repository, and install dependencies via `npm`, you need network access.
+In order to download necessary tools, clone the repository, and install dependencies via `pnpm`, you need network access.
 
 > [!NOTE]
 > You should clone into a path WITHOUT spaces to avoid issues when compiling native modules.
@@ -22,6 +22,7 @@ You'll need the following tools:
   - macOS/Linux:
     - When using `nvm` with the zsh shell, ensure that the nvm initialization script is added to `.zprofile` rather than `.zshrc`. The `.zshrc` file is only sourced for interactive shells (such as those in the VS Code terminal panel), while VS Code build tasks use a non-interactive shell that sources `.zprofile` but not `.zshrc`. Placing the script in `.zprofile` helps maintain a consistent Node.js version across both environments.
 
+- [pnpm](https://pnpm.io/installation) 11 or newer (for example, `npm install -g pnpm`). The repository uses the version pinned in [`package.json`](https://github.com/microsoft/vscode/blob/main/package.json).
 - [Python](https://www.python.org/downloads/) (required for node-gyp; check the [node-gyp readme](https://github.com/nodejs/node-gyp#installation) for the currently supported Python versions)
   - Make sure `python` can run from a command line prompt without error
   - Your Python version may not come with all the proper utilities, it is recommended to install the `setuptools` package (`pip install setuptools`) otherwise you may get difficult to debug errors.
@@ -98,7 +99,7 @@ You'll need the following tools:
         - `C++ Spectre-mitigated libraries for ARM64/ARM64EC (Latest MSVC)`
         - `C++ ATL with Spectre mitigations for ARM64/ARM64EC (Latest MSVC)`
         - `C++ MFC with Spectre mitigations for ARM64/ARM64EC (Latest MSVC)`
-    - After changing the Visual Studio installation, close and reopen the terminal before running `npm install` again.
+    - After changing the Visual Studio installation, close and reopen the terminal before running `pnpm install` again.
     - Make sure your profile path contains only ASCII characters, for example *John*. Non-ASCII characters can cause [`node-gyp` problems](https://github.com/nodejs/node-gyp/issues/297).
     - Building and debugging using the Windows Subsystem for Linux is not supported by these native Windows instructions. For WSL2, see [Self-hosting on Windows WSL](https://github.com/microsoft/vscode/wiki/Selfhosting-on-Windows-WSL).
   - **Windows WSL2**: https://github.com/microsoft/vscode/wiki/Selfhosting-on-Windows-WSL
@@ -210,13 +211,22 @@ fnm use
 
 Otherwise, check the `.nvmrc` file in the `vscode` folder to see the current version of Node being used and then update Node however you see fit.
 
+### Package feed authentication
+
+If you use the authenticated package feed configured by this repository's `setup-feed` script, run these commands from the repository root before installing dependencies or after a 401 from that feed. Complete any sign-in prompts and retry the failed command if applicable. `setup-feed` installs a credential provider globally and changes your user-level npm registry, affecting other projects; public npm registry users do not need it.
+
+```sh
+npm run setup-feed
+npm run reauth-feed
+```
+
 ### Build
 
-Install and build all of the dependencies using `npm`:
+Install and build all of the dependencies using `pnpm`:
 
 ```
 cd vscode
-npm install
+pnpm install
 ```
 
 Then you have two options:
@@ -231,7 +241,7 @@ The incremental builder will do an initial full build and will display a message
 - **Windows:** If you have installed Visual Studio 2017 as your build tool, you need to open **x64 Native Tools Command Prompt for VS 2017**. Do not confuse it with *VS2015 x64 Native Tools Command Prompt*, if installed.
 - **Linux:** You may hit a ENOSPC error when running the build. To get around this follow instructions in the [Common Questions](https://code.visualstudio.com/docs/setup/linux#_common-questions).
 
-If the build step fails, or if the built version fails to run (see next section), run `git clean -xfd` in your `vscode` folder, then re-run `npm install`.
+If the build step fails, or if the built version fails to run (see next section), run `git clean -xfd` in your `vscode` folder, then re-run `pnpm install`.
 
 #### Errors and Warnings
 Errors and warnings will show in the console while developing VS Code. If you use VS Code to develop VS Code, errors and warnings are shown in the status bar at the bottom left of the editor. You can view the error list using `View | Errors and Warnings` or pressing <kbd>Ctrl</kbd>+<kbd>P</kbd> and then <kbd>!</kbd> (<kbd>CMD</kbd>+<kbd>P</kbd> and <kbd>!</kbd> on macOS).
