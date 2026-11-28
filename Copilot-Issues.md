@@ -10,6 +10,7 @@ Here's how to contribute a high quality and _actionable_ issue for Copilot. Make
 
 3. Please collect the following information to help us diagnose any potential back end issues, as well as helping us reproduce the issue locally.
 
+    - The harness that you are using: 'Copilot', 'Claude', 'CodeX' or 'Local'
     - The current model(s) that you're experiencing this with
     - Request id's for the failed requests (see notes on finding logs)
     - Screenshots and/or recordings of the issue you're experiencing
@@ -33,60 +34,36 @@ Finding the relevant output logs is easily accomplished by doing the following:
 
 To look at the information that was send to and received from the Language Model do the following
 
-- make your chat request
+For 'Copilot':
+
+- run command `Developer: Export Agent Host Debug Logs....` The bundle includes a file `event.jsonl` that is the active chat’s event log with all requests, responses and tool calls.
+
+- to inspect the log in a UI install the 'session-timeline' canvas
+Run
+```
+/plugin marketplace add microsoft/vscode-team-kit
+/plugin install session-timeline@vscode-team-kit
+```
+Then ask *“show the session timeline”* or invoke /session-timeline.
+
+For 'Local'
+
 - run command `Developer: Show Chat Debug View`
 - in the view that opens go to the end of the view and look for node like `panel/editAgent` or `panel/askAgent`
 - select the node to see the detailed information
 - save the request log with right click > "Export As...".
 
-
-> 🚨 **Note**: This log may contain personal information such as the contents of your files or terminal output. Please review the contents carefully before sharing it with anyone else.
-
-<img alt="LLM Request Log" src="https://github.com/user-attachments/assets/5b77358c-a4c6-4612-ba64-1193fb58fc9f" />
-
-### Chat Replay/Log Viewer
-
-The `.chatreplay.json` file can be viewed here: https://digitarald.github.io/vscode-chat-logs/ , either local-only va drag & drop or linked from an uploaded gist. The viewer also supports markdown logs (right-click `Copy All` in a conversation) and Chat Exports (command: `Chat: Export Chat…`.
-
-<img alt="Chat Replay Viewer" width="835" height="518" alt="Image" src="https://github.com/user-attachments/assets/a7c6b9d7-ad32-4802-aec0-f987519f92a1" />
-
-## Custom Instructions Logs
-
-To debug why your [custom instructions](https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions) are not used by the language model test the following.
-
-- Open VS Code on the folder with your repository
-- First check whether the customization UI shows your customization. Click on the gear menu of the chat view:
-<img width="778" height="656" alt="image" src="https://github.com/user-attachments/assets/7213e72c-35bf-4394-a2b0-7267dc3e8da1" />
-
-- Run the `Developer: Show Logs...` command and select `Window`. This will show the Output view showing log statements for the current window
-- Run the `Developer: Set Log Level...` and select `Trace`
-- Do your prompt
-- Check the log for `[InstructionsContextComputer]`
-Example:
-```
-2025-07-14 17:44:36.149 [trace] [Window] [InstructionsContextComputer] 1 instruction files available.
-2025-07-14 17:44:36.156 [trace] [Window] [InstructionsContextComputer] Match for file:///c%3A/Users/martinae/workspaces/vscode/.github/instructions/typescript.instructions.md with **/*.ts for file file:///c%3A/Users/martinae/workspaces/vscode/src/vs/workbench/contrib/chat/common/promptSyntax/computeAutomaticInstructions.ts
-2025-07-14 17:44:36.157 [trace] [Window] [InstructionsContextComputer]  1 Copilot instructions files added.
-```
-
-- When done you can run `Developer: Set Log Level...` again and set it to back to `Info`
+> 🚨 **Note**: These logs may contain personal information such as the contents of your files or terminal output. Please review the contents carefully before sharing it with anyone else.
 
 
 ## Troubleshooting Sessions
 
-Starting Copilot Chat Extension 0.42.2, you can troubleshoot a session using `/troubleshoot` command by adding the session as context using `#session`.
-
-Following settings need to be enabled to use troubleshoot command: 
-`setting(github.copilot.chat.agentDebugLog.enabled)`, `setting(github.copilot.chat.agentDebugLog.fileLogging.enabled)`
-
-If setting was previously turned off, please repro your issue after turning on the above setting.
-
-Steps:
+You can troubleshoot a session directly in the chat using `/troubleshoot` command. 
 
 * Start a new chat
 * Type /troubleshoot in the chat input.
-* Type #session and select from the list of session you want to troubleshoot
 * Add your question (for example, "Why were my custom instructions ignored?") and send.
+* Type #session and select from the list of session to troubleshoot a different session. 
 
 e.g.
 <img width="1200" height="373" alt="image" src="https://github.com/user-attachments/assets/514fa4b2-2fa4-4272-b2bd-acc1bc40e33a" />
