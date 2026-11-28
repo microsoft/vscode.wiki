@@ -34,7 +34,7 @@ Finding the relevant output logs is easily accomplished by doing the following:
 
 To look at the information that was send to and received from the Language Model do the following
 
-For 'Copilot':
+### For 'Copilot':
 
 - run command `Developer: Export Agent Host Debug Logs....` The bundle includes a file `event.jsonl` that is the active chat’s event log with all requests, responses and tool calls.
 
@@ -49,8 +49,7 @@ Then ask *“show the session timeline”* or invoke /session-timeline.
 <img width="886" height="616" alt="image" src="https://github.com/user-attachments/assets/abbb50ff-2a76-4c3d-849e-b132b416f2c2" />
 
 
-
-For 'Local'
+### For 'Local'
 
 - run command `Developer: Show Chat Debug View`
 - in the view that opens go to the end of the view and look for node like `panel/editAgent` or `panel/askAgent`
