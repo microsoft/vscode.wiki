@@ -38,13 +38,16 @@ For 'Copilot':
 
 - run command `Developer: Export Agent Host Debug Logs....` The bundle includes a file `event.jsonl` that is the active chat’s event log with all requests, responses and tool calls.
 
-- to inspect the log in a UI install the 'session-timeline' canvas
+- to inspect the event log directly in the UI install the 'session-timeline' canvas
 Run
 ```
 /plugin marketplace add microsoft/vscode-team-kit
 /plugin install session-timeline@vscode-team-kit
 ```
 Then ask *“show the session timeline”* or invoke /session-timeline.
+
+<img width="1099" height="681" alt="image" src="https://github.com/user-attachments/assets/7fd0da77-72e8-424b-bba8-435f3cb2cb7e" />
+
 
 For 'Local'
 
