@@ -39,7 +39,8 @@ To look at the information that was send to and received from the Language Model
 - run command `Developer: Export Agent Host Debug Logs....` The bundle includes a file `event.jsonl` that is the active chat’s event log with all requests, responses and tool calls.
 
 - to inspect the event log directly in the UI install the 'session-timeline' canvas
-Run
+
+
 ```
 /plugin marketplace add microsoft/vscode-team-kit
 /plugin install session-timeline@vscode-team-kit
