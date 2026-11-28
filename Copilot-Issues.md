@@ -46,7 +46,8 @@ Run
 ```
 Then ask *“show the session timeline”* or invoke /session-timeline.
 
-<img width="1099" height="681" alt="image" src="https://github.com/user-attachments/assets/7fd0da77-72e8-424b-bba8-435f3cb2cb7e" />
+<img width="886" height="616" alt="image" src="https://github.com/user-attachments/assets/abbb50ff-2a76-4c3d-849e-b132b416f2c2" />
+
 
 
 For 'Local'
